@@ -4,17 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мандри Україною | Опис предметної області</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script type="module" src="js/menu-page.js"></script>
 </head>
 <body>
 
-  <header>
-    <h1>Мандри Україною: опис предметної області</h1>
-    <p><a href="index.html">&larr; На головну сторінку</a></p>
+  <header id="site-header">
+    <div class="container header-row">
+      <a class="logo" href="index.html" aria-label="Мандри Україною, головна">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Мандри Україною</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+        <ul>
+          <li><a href="index.html#tours">Екскурсії</a></li>
+          <li><a href="index.html#table">Порівняння міст</a></li>
+          <li><a href="index.html#plan">Планування</a></li>
+          <li><a href="index.html#request">Заявка</a></li>
+          <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <hr>
-
-  <main>
+  <main class="container article">
+    <h1>Мандри Україною: опис предметної області</h1>
 
     <section id="domain">
       <h2>1. Опис предметного середовища</h2>
@@ -38,7 +62,8 @@
       </ul>
 
       <h3>1.2. Основні сутності</h3>
-      <table border="1" cellpadding="6" cellspacing="0">
+      <div class="table-scroll">
+      <table class="cities-table">
         <caption>Таблиця 1. Сутності предметної області</caption>
         <thead>
           <tr><th>Сутність</th><th>Основні атрибути</th></tr>
@@ -49,9 +74,12 @@
           <tr><td>Маршрут</td><td>назва, місто, список пам'яток, тривалість, довжина, тип (оглядовий, тематичний)</td></tr>
           <tr><td>Користувач</td><td>ім'я, e-mail, пароль, роль, список «Обраного»</td></tr>
           <tr><td>Відгук</td><td>автор, пам'ятка або маршрут, оцінка 1–5, текст, дата</td></tr>
+          <tr><td>Екскурсія</td><td>назва, місто, тема, тривалість, ціна за особу, фото, опис</td></tr>
+          <tr><td>Кошик</td><td>список екскурсій з кількістю учасників, загальна сума</td></tr>
           <tr><td>Заявка</td><td>контактні дані, місто, дата, кількість людей, транспорт, інтереси, статус</td></tr>
         </tbody>
       </table>
+      </div>
 
       <h3>1.3. Функціонал застосунку</h3>
       <ul>
@@ -60,6 +88,7 @@
         <li>пошук і фільтрація пам'яток за містом, категорією та ціною;</li>
         <li>порівняльна таблиця міст для планування поїздки;</li>
         <li>список «Обране» та конструктор власного маршруту;</li>
+        <li>кошик екскурсій з посторінковим каталогом;</li>
         <li>відгуки та оцінки пам'яток;</li>
         <li>форма заявки на індивідуальний маршрут;</li>
         <li>панель адміністратора для керування контентом.</li>
@@ -120,10 +149,8 @@
 
   </main>
 
-  <hr>
-
-  <footer>
-    <p><a href="index.html">На головну</a> | &copy; 2026 Syzonenko Artem, група ІО-45</p>
+  <footer class="site-footer">
+    <p class="copyright">&copy; 2026 Мандри Україною · Сизоненко Артем, група ІО-45 · <a href="index.html">На головну</a></p>
   </footer>
 
 </body>

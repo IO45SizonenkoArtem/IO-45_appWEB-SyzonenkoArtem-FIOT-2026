@@ -2,241 +2,315 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <!-- Метатег viewport: ширина сторінки дорівнює ширині екрана пристрою -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Мандри Україною: путівник по містах України з маршрутами, пам'ятками та плануванням подорожей">
+  <meta name="description" content="Мандри Україною: путівник по містах України з екскурсіями, порівнянням міст та плануванням подорожей">
   <meta name="author" content="Syzonenko Artem, ІО-45">
   <title>Мандри Україною | Путівник по містах України</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+  <!-- Зовнішні таблиці стилів -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
-  <header>
-    <img src="images/logo.svg" alt="Логотип путівника «Мандри Україною»" width="80" height="80">
-    <h1>Мандри Україною</h1>
-    <p><i>Путівник по містах України: що подивитися, куди піти, як спланувати подорож</i></p>
+  <!-- ШАПКА: логотип, навігація, вхід, кошик -->
+  <header id="site-header">
+    <div class="container header-row">
+      <a class="logo" href="index.html" aria-label="Мандри Україною, головна">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Мандри Україною</span>
+      </a>
 
-    <nav>
-      <a href="#cities">Міста</a> |
-      <a href="#table">Порівняння міст</a> |
-      <a href="#plan">Як спланувати подорож</a> |
-      <a href="#request">Заявка на маршрут</a> |
-      <a href="about.html">Про проєкт і бізнес-логіку</a>
-    </nav>
+      <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+        <ul>
+          <li><a href="#tours">Екскурсії</a></li>
+          <li><a href="#table">Порівняння міст</a></li>
+          <li><a href="#plan">Планування</a></li>
+          <li><a href="#request">Заявка</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="auth-open">Увійти</button>
+        <button type="button" class="btn btn-accent" id="cart-open">Кошик <span id="cart-count">0</span></button>
+        <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
-
-  <hr>
 
   <main>
 
-    <section id="cities">
-      <h2>Популярні міста</h2>
-      <p>Оберіть місто, щоб побачити його головні пам'ятки, готові маршрути та поради мандрівникам.</p>
+    <!-- ПЕРШИЙ ЕКРАН: назва і схема міст -->
+    <section class="hero">
+      <div class="container hero-row">
+        <div class="hero-text">
+          <h1>Шість міст на одній схемі</h1>
+          <p>Оберіть станцію, і путівник покаже екскурсії цього міста. Потім складіть кошик і вирушайте.</p>
+          <a class="btn btn-accent" href="#tours">Усі екскурсії</a>
+        </div>
 
-      <figure>
-        <img src="images/kyiv.svg" alt="Київ: Софійський собор" title="Київ" width="400" height="260">
-        <figcaption><b>Київ</b> — столиця з тисячолітньою історією, Софія Київська та Лавра.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="images/lviv.svg" alt="Львів: площа Ринок і ратуша" title="Львів" width="400" height="260">
-        <figcaption><b>Львів</b> — історичний центр під охороною ЮНЕСКО, кав'ярні та бруківка.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="images/odesa.svg" alt="Одеса: оперний театр біля моря" title="Одеса" width="400" height="260">
-        <figcaption><b>Одеса</b> — море, Потьомкінські сходи та Оперний театр.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="images/kharkiv.svg" alt="Харків: будівля Держпрому" title="Харків" width="400" height="260">
-        <figcaption><b>Харків</b> — Держпром, площа Свободи та студентське місто.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="images/chernivtsi.svg" alt="Чернівці: резиденція митрополитів" title="Чернівці" width="400" height="260">
-        <figcaption><b>Чернівці</b> — резиденція буковинських митрополитів, теж об'єкт ЮНЕСКО.</figcaption>
-      </figure>
+        <svg class="route-map" id="route-map" viewBox="0 0 700 380" role="group" aria-label="Схема міст путівника">
+          <g class="map-lines">
+            <path d="M90 130 L130 90 H560 L600 130"/>
+            <path d="M380 90 V320"/>
+            <path d="M90 130 V210 L150 270 L205 215 H275 L380 320"/>
+          </g>
+          <g class="station" data-city="lviv" tabindex="0" role="button" aria-label="Львів"><circle cx="90" cy="130" r="13"/><text x="20" y="90">Львів</text></g>
+          <g class="station" data-city="kyiv" tabindex="0" role="button" aria-label="Київ"><circle cx="380" cy="90" r="17"/><text x="380" y="55" text-anchor="middle">Київ</text></g>
+          <g class="station" data-city="kharkiv" tabindex="0" role="button" aria-label="Харків"><circle cx="600" cy="130" r="13"/><text x="600" y="178" text-anchor="middle">Харків</text></g>
+          <g class="station" data-city="kamianets" tabindex="0" role="button" aria-label="Кам'янець-Подільський"><circle cx="240" cy="215" r="13"/><text x="250" y="186" text-anchor="middle">Кам'янець</text></g>
+          <g class="station" data-city="chernivtsi" tabindex="0" role="button" aria-label="Чернівці"><circle cx="150" cy="270" r="13"/><text x="150" y="320" text-anchor="middle">Чернівці</text></g>
+          <g class="station" data-city="odesa" tabindex="0" role="button" aria-label="Одеса"><circle cx="380" cy="320" r="13"/><text x="408" y="328">Одеса</text></g>
+        </svg>
+      </div>
     </section>
 
-    <section id="table">
-      <h2>Порівняння міст</h2>
-      <h3>Коротка довідка для планування поїздки</h3>
+    <!-- КАТАЛОГ: картки створює js/catalog.js -->
+    <section id="tours" class="container section">
+      <h2>Екскурсії</h2>
+      <p id="city-info">Натисніть на картку, щоб прочитати опис, або одразу додайте екскурсію до кошика.</p>
 
-      <table border="1" cellpadding="6" cellspacing="0">
-        <caption>Таблиця 1. Основні відомості про міста</caption>
-        <thead>
-          <tr>
-            <th rowspan="2">Місто</th>
-            <th rowspan="2">Область</th>
-            <th rowspan="2">Заснування / перша згадка</th>
-            <th colspan="2">Рекомендації</th>
-          </tr>
-          <tr>
-            <th>Головна пам'ятка</th>
-            <th>Скільки днів</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Київ</td>
-            <td>Київська</td>
-            <td>482 р.</td>
-            <td>Софійський собор</td>
-            <td>3–4</td>
-          </tr>
-          <tr>
-            <td>Львів</td>
-            <td>Львівська</td>
-            <td>1256 р.</td>
-            <td>Площа Ринок</td>
-            <td>2–3</td>
-          </tr>
-          <tr>
-            <td>Одеса</td>
-            <td>Одеська</td>
-            <td>1794 р.</td>
-            <td>Оперний театр</td>
-            <td>2–3</td>
-          </tr>
-          <tr>
-            <td>Харків</td>
-            <td>Харківська</td>
-            <td>1654 р.</td>
-            <td>Держпром</td>
-            <td>2</td>
-          </tr>
-          <tr>
-            <td>Чернівці</td>
-            <td>Чернівецька</td>
-            <td>1408 р.</td>
-            <td>Резиденція митрополитів</td>
-            <td>1–2</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td colspan="4"><b>Разом на всі міста</b></td>
-            <td><b>10–14</b></td>
-          </tr>
-        </tfoot>
-      </table>
+      <form class="filters" id="filters">
+        <label>Пошук
+          <input type="search" name="query" placeholder="Наприклад, фортеця">
+        </label>
+        <label>Місто
+          <select name="city"><option value="">Усі міста</option></select>
+        </label>
+        <label>Тема
+          <select name="theme"><option value="">Усі теми</option></select>
+        </label>
+      </form>
+
+      <ul class="tour-list" id="tour-list"></ul>
+      <p class="empty" id="tours-empty" hidden>За цими умовами екскурсій немає. Змініть місто, тему або текст пошуку.</p>
+      <nav class="pagination" id="pagination" aria-label="Сторінки каталогу"></nav>
     </section>
 
-    <section id="plan">
+    <section id="table" class="section section-tinted">
+      <div class="container">
+        <h2>Порівняння міст</h2>
+        <p>Коротка довідка, щоб прикинути тривалість поїздки.</p>
+
+        <div class="table-scroll">
+          <table class="cities-table">
+            <caption>Таблиця 1. Основні відомості про міста</caption>
+            <thead>
+              <tr>
+                <th rowspan="2">Місто</th>
+                <th rowspan="2">Область</th>
+                <th rowspan="2">Заснування / перша згадка</th>
+                <th colspan="2">Рекомендації</th>
+              </tr>
+              <tr>
+                <th>Головна пам'ятка</th>
+                <th>Скільки днів</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Київ</td><td>Київська</td><td>482 р.</td><td>Софійський собор</td><td>3–4</td></tr>
+              <tr><td>Львів</td><td>Львівська</td><td>1256 р.</td><td>Площа Ринок</td><td>2–3</td></tr>
+              <tr><td>Одеса</td><td>Одеська</td><td>1794 р.</td><td>Оперний театр</td><td>2–3</td></tr>
+              <tr><td>Харків</td><td>Харківська</td><td>1654 р.</td><td>Держпром</td><td>2</td></tr>
+              <tr><td>Чернівці</td><td>Чернівецька</td><td>1408 р.</td><td>Резиденція митрополитів</td><td>1–2</td></tr>
+              <tr><td>Кам'янець-Подільський</td><td>Хмельницька</td><td>XI ст.</td><td>Стара фортеця</td><td>1–2</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="4">Разом на всі міста</td><td>11–16</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" class="container section">
       <h2>Як спланувати подорож</h2>
+      <p>Від вибору міста до готового маршруту п'ять кроків.</p>
+
+      <figure class="photo-left">
+        <img src="images/tours/lviv-panorama.jpg" alt="Краєвид на Львів з Високого замку" width="960" height="640" loading="lazy">
+        <figcaption>Львів з Високого замку</figcaption>
+      </figure>
 
       <h3>Покроковий план</h3>
-      <ol>
-        <li>Оберіть місто або кілька міст у каталозі.</li>
-        <li>Перегляньте пам'ятки та додайте цікаві до «Обраного».</li>
-        <li>Виберіть готовий маршрут або складіть власний.</li>
-        <li>Вкажіть дати поїздки та кількість людей.</li>
-        <li>Надішліть заявку і отримайте маршрут на пошту.</li>
+      <ol class="steps">
+        <li>Оберіть місто на схемі або в каталозі.</li>
+        <li>Прочитайте описи та додайте екскурсії до кошика.</li>
+        <li>Перевірте кількість учасників і суму.</li>
+        <li>Увійдіть та оформіть замовлення.</li>
+        <li>Потрібен власний маршрут? Надішліть заявку.</li>
       </ol>
 
       <h3>Що є в путівнику</h3>
-      <ul>
-        <li>Каталог міст і пам'яток з фото та описами</li>
-        <li>Готові пішохідні маршрути
+      <ul class="features">
+        <li>Каталог екскурсій з фото та описами</li>
+        <li>Маршрути різної тривалості
           <ul>
-            <li>оглядові (2–3 години)</li>
-            <li>тематичні: архітектура, гастрономія, історія</li>
+            <li>оглядові, 1–2 години</li>
+            <li>тематичні, 2–3 години
+              <ul>
+                <li>архітектура та історія</li>
+                <li>природа</li>
+              </ul>
+            </li>
           </ul>
         </li>
-        <li>Поради щодо транспорту та проживання</li>
-        <li>Відгуки інших мандрівників</li>
+        <li>Порівняння міст за тривалістю візиту</li>
       </ul>
 
-      <h3>Типи маршрутів</h3>
-      <ol type="A">
+      <h3>Типи подорожей</h3>
+      <ol class="trip-types">
         <li>Вихідні в одному місті</li>
         <li>Тиждень: кілька міст одного регіону</li>
         <li>Велика подорож Україною</li>
       </ol>
+
+      <p class="note">Перед поїздкою перевірте безпекову ситуацію, комендантську годину в області та розташування найближчих укриттів.</p>
     </section>
 
-    <section id="request">
-      <h2>Заявка на індивідуальний маршрут</h2>
-      <p>Заповніть форму, і ми підготуємо маршрут під ваші інтереси.</p>
+    <section id="request" class="section section-tinted">
+      <div class="container">
+        <h2>Заявка на індивідуальний маршрут</h2>
+        <p>Розкажіть про поїздку, і ми підготуємо маршрут під ваші інтереси.</p>
 
-      <form action="#" method="post">
-        <fieldset>
-          <legend>Контактні дані</legend>
-          <p>
-            <label for="name">Ім'я:</label><br>
-            <input type="text" id="name" name="name" placeholder="Ваше ім'я" required>
-          </p>
-          <p>
-            <label for="email">Електронна пошта:</label><br>
-            <input type="email" id="email" name="email" placeholder="name@example.com" required>
-          </p>
-        </fieldset>
+        <form class="request-form" id="request-form" novalidate>
+          <fieldset>
+            <legend>Контактні дані</legend>
+            <label>Ім'я
+              <input type="text" name="name" autocomplete="name" placeholder="Ваше ім'я">
+              <span class="error" data-error="name"></span>
+            </label>
+            <label>Електронна пошта
+              <input type="email" name="email" autocomplete="email" placeholder="name@example.com">
+              <span class="error" data-error="email"></span>
+            </label>
+          </fieldset>
 
-        <fieldset>
-          <legend>Подорож</legend>
-          <p>
-            <label for="city">Місто:</label><br>
-            <select id="city" name="city">
-              <option value="kyiv">Київ</option>
-              <option value="lviv">Львів</option>
-              <option value="odesa">Одеса</option>
-              <option value="kharkiv">Харків</option>
-              <option value="chernivtsi">Чернівці</option>
-            </select>
-          </p>
-          <p>
-            <label for="date">Дата початку:</label><br>
-            <input type="date" id="date" name="date">
-          </p>
-          <p>
-            <label for="people">Кількість людей:</label><br>
-            <input type="number" id="people" name="people" min="1" max="20" value="1">
-          </p>
-          <p>
-            Транспорт:<br>
-            <input type="radio" id="train" name="transport" value="train" checked>
-            <label for="train">Потяг</label>
-            <input type="radio" id="bus" name="transport" value="bus">
-            <label for="bus">Автобус</label>
-            <input type="radio" id="car" name="transport" value="car">
-            <label for="car">Автомобіль</label>
-          </p>
-          <p>
-            Інтереси:<br>
-            <input type="checkbox" id="history" name="interests" value="history">
-            <label for="history">Історія</label>
-            <input type="checkbox" id="food" name="interests" value="food">
-            <label for="food">Гастрономія</label>
-            <input type="checkbox" id="nature" name="interests" value="nature">
-            <label for="nature">Природа</label>
-          </p>
-          <p>
-            <label for="comment">Побажання:</label><br>
-            <textarea id="comment" name="comment" rows="4" cols="40" placeholder="Напишіть, що для вас важливо"></textarea>
-          </p>
-        </fieldset>
+          <fieldset>
+            <legend>Подорож</legend>
+            <label>Місто
+              <select name="city">
+                <option value="kyiv">Київ</option>
+                <option value="lviv">Львів</option>
+                <option value="odesa">Одеса</option>
+                <option value="kharkiv">Харків</option>
+                <option value="chernivtsi">Чернівці</option>
+                <option value="kamianets">Кам'янець-Подільський</option>
+              </select>
+            </label>
+            <label>Дата початку
+              <input type="date" name="date">
+              <span class="error" data-error="date"></span>
+            </label>
+            <label>Кількість людей
+              <input type="number" name="people" min="1" max="20" value="1">
+              <span class="error" data-error="people"></span>
+            </label>
+            <div class="options" role="group" aria-label="Транспорт">
+              <span>Транспорт:</span>
+              <label><input type="radio" name="transport" value="Потяг" checked> Потяг</label>
+              <label><input type="radio" name="transport" value="Автобус"> Автобус</label>
+              <label><input type="radio" name="transport" value="Автомобіль"> Автомобіль</label>
+            </div>
+            <div class="options" role="group" aria-label="Інтереси">
+              <span>Інтереси:</span>
+              <label><input type="checkbox" name="interests" value="Історія"> Історія</label>
+              <label><input type="checkbox" name="interests" value="Гастрономія"> Гастрономія</label>
+              <label><input type="checkbox" name="interests" value="Природа"> Природа</label>
+            </div>
+            <label class="wide">Побажання
+              <textarea name="comment" rows="4" placeholder="Напишіть, що для вас важливо"></textarea>
+            </label>
+          </fieldset>
 
-        <p>
-          <button type="submit">Надіслати заявку</button>
-          <button type="reset">Очистити</button>
-        </p>
-      </form>
-    </section>
-
-    <section>
-      <h2>Про проєкт</h2>
-      <p>
-        Детальний опис предметної області, бізнес-логіки та вимог до застосунку:
-        <a href="about.html" title="Опис предметної області">перейти на сторінку опису</a>.
-      </p>
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary">Надіслати заявку</button>
+            <button type="reset" class="btn btn-ghost">Очистити</button>
+          </div>
+        </form>
+      </div>
     </section>
 
   </main>
 
-  <hr>
-
-  <footer>
-    <p>&copy; 2026 Мандри Україною. Syzonenko Artem, група ІО-45, КПІ ім. Ігоря Сікорського, ФІОТ.</p>
+  <!-- ПІДВАЛ -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <h3>Мандри Україною</h3>
+        <p>Навчальний проєкт. Екскурсії, ціни та замовлення умовні.</p>
+      </div>
+      <div>
+        <h3>Розділи</h3>
+        <ul>
+          <li><a href="#tours">Екскурсії</a></li>
+          <li><a href="#request">Заявка на маршрут</a></li>
+          <li><a href="about.html">Предметна область і бізнес-логіка</a></li>
+          <li><a href="credits.html">Автори фотографій</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Розробник</h3>
+        <p>Сизоненко Артем, група ІО-45<br>ФІОТ, КПІ ім. Ігоря Сікорського</p>
+        <p><a href="https://github.com/IO45SizonenkoArtem" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Мандри Україною</p>
   </footer>
+
+  <!-- МОДАЛЬНЕ ВІКНО з описом екскурсії (вміст створює js/modal.js) -->
+  <dialog class="modal tour-modal" id="tour-modal" aria-label="Опис екскурсії"></dialog>
+
+  <!-- ВІКНО АВТОРИЗАЦІЇ -->
+  <dialog class="modal auth-modal" id="auth-modal" aria-label="Авторизація">
+    <button type="button" class="modal-close" data-close aria-label="Закрити">&times;</button>
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="login">Вхід</button>
+      <button type="button" class="tab" data-tab="register">Реєстрація</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <label data-register hidden>Ім'я
+        <input type="text" name="name" autocomplete="name">
+        <span class="error" data-error="name"></span>
+      </label>
+      <label>Електронна пошта
+        <input type="email" name="email" autocomplete="email">
+        <span class="error" data-error="email"></span>
+      </label>
+      <label>Пароль
+        <input type="password" name="password" autocomplete="current-password">
+        <span class="error" data-error="password"></span>
+      </label>
+      <label data-register hidden>Повторіть пароль
+        <input type="password" name="confirm" autocomplete="new-password">
+        <span class="error" data-error="confirm"></span>
+      </label>
+      <button type="submit" class="btn btn-primary" id="auth-submit">Увійти</button>
+    </form>
+  </dialog>
+
+  <!-- КОШИК -->
+  <dialog class="modal cart-modal" id="cart-modal" aria-label="Кошик">
+    <button type="button" class="modal-close" data-close aria-label="Закрити">&times;</button>
+    <h2>Кошик</h2>
+    <ul class="cart-list" id="cart-list"></ul>
+    <p class="empty" id="cart-empty">Кошик порожній. Додайте екскурсію з каталогу.</p>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <p>Разом: <strong id="cart-total">0 грн</strong></p>
+      <button type="button" class="btn btn-primary" id="cart-checkout">Оформити замовлення</button>
+      <button type="button" class="btn btn-ghost" id="cart-clear">Очистити кошик</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
 
 </body>
 </html>

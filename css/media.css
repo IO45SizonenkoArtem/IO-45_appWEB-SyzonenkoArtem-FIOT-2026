@@ -1,0 +1,100 @@
+/* =====================================================
+   Адаптивна верстка: медіа-запити
+   Брейкпоінти: 1024px (планшет), 640px (смартфон)
+   Логічні оператори: and, кома (або), not, only
+   ===================================================== */
+
+/* ---------- Десктоп: від 1025px ---------- */
+@media only screen and (min-width: 1025px) {
+  .hero-row { min-height: 70vh; }
+}
+
+/* ---------- Планшет: від 641px до 1024px ---------- */
+@media only screen and (min-width: 641px) and (max-width: 1024px) {
+  .tour-card { flex-basis: calc((100% - 1.5rem) / 2); }   /* 2 картки в ряд */
+  .photo-left { width: 46%; }
+}
+
+/* ---------- Планшет і смартфон: бургер-меню ---------- */
+@media only screen and (max-width: 1024px) {
+  .header-row { gap: 0.8rem; }
+  .header-actions { margin-left: auto; }
+
+  .burger {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.7rem 0.5rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .burger span {
+    width: 1.7rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--navy);
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(0.54rem) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-0.54rem) rotate(-45deg); }
+
+  /* меню плавно виїжджає під шапкою */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.3s, visibility 0.3s;
+  }
+
+  .site-nav.open { visibility: visible; clip-path: inset(0); }
+
+  .site-nav ul { flex-direction: column; gap: 0; padding: 0.5rem 4%; }
+
+  .site-nav a {
+    display: block;
+    padding: 0.8rem 0;
+  }
+
+  .hero-row { flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 2.5rem 0; }
+}
+
+/* ---------- Смартфон: до 640px ---------- */
+@media only screen and (max-width: 640px) {
+  .section { padding: 2.5rem 0; }
+  .tour-card { flex-basis: 100%; }                        /* 1 картка в ряд */
+  .logo span { display: none; }
+  .station text { font-size: 30px; }
+  .photo-left { float: none; width: 100%; margin-right: 0; }
+  .header-actions .btn { padding: 0.5rem 0.8rem; }
+  .form-buttons .btn { flex: 1 1 100%; }
+}
+
+/* ---------- Телефон боком АБО дуже низьке вікно (кома = «або») ---------- */
+@media (orientation: landscape) and (max-height: 480px), (max-height: 360px) {
+  #site-header { position: static; }
+  .hero-row { flex-direction: row; align-items: center; padding: 1.5rem 0; }
+}
+
+/* ---------- Пристрої БЕЗ наведення курсора: not ---------- */
+@media not all and (hover: hover) {
+  .tour-card:hover { border-color: var(--line); box-shadow: none; }
+}
+
+/* ---------- Користувач вимкнув анімації в системі ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Друк ---------- */
+@media print {
+  #site-header, .hero, .filters, .pagination, #request, .site-footer { display: none; }
+}

@@ -1,0 +1,719 @@
+/* =====================================================
+   Мандри Україною: основні стилі
+   Адаптивні правила (медіа-запити) лежать у media.css
+   ===================================================== */
+
+/* ---------- 1. Змінні ---------- */
+:root {
+  --blue: #0057b7;
+  --navy: #0a2f66;
+  --yellow: #ffd500;
+  --ink: #14233b;
+  --muted: #52627a;
+  --sky: #eaf2fb;
+  --line: #c9d8ea;
+  --error: #b3261e;
+  --radius: 0.75rem;
+  --font-title: "Unbounded", Arial, sans-serif;
+  --font-text: "Golos Text", Arial, sans-serif;
+}
+
+/* ---------- 2. Універсальний селектор ---------- */
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- 3. Селектори тегів ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #ffffff;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-title);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
+
+h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  color: var(--navy);
+}
+
+h3 { font-size: 1.05rem; }
+
+p { margin: 0 0 1rem; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a { color: var(--blue); }
+
+button, input, select, textarea { font: inherit; }
+
+/* ---------- 4. Селектори ідентифікаторів ---------- */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+#cart-count {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 1rem;
+  color: #ffffff;
+  background: var(--navy);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ---------- 5. Інші селектори ---------- */
+
+/* сусідній: абзац одразу після заголовка другого рівня */
+h2 + p {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* дочірній: лише пункти першого рівня в меню */
+.site-nav > ul > li {
+  list-style: none;
+}
+
+/* селектор атрибута: посилання, що відкриваються в новій вкладці */
+a[target="_blank"]::after {
+  content: " ↗";
+}
+
+/* селектор атрибута: приховані елементи */
+[hidden] {
+  display: none !important;
+}
+
+/* видимий фокус для керування з клавіатури */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--navy);
+}
+
+/* ---------- 6. Загальні класи ---------- */
+.container {
+  width: 92%;
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.section { padding: 4rem 0; }
+
+.section-tinted { background: var(--sky); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.6em 1.1em;          /* em: відступи масштабуються разом зі шрифтом кнопки */
+  border: 2px solid transparent;
+  border-radius: 0.5em;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:active { transform: translateY(2px); }
+
+.btn-primary { color: #ffffff; background: var(--blue); }
+.btn-primary:hover { background: var(--navy); }
+
+.btn-accent { color: var(--ink); background: var(--yellow); }
+.btn-accent:hover { background: #ffe45c; }
+
+.btn-ghost { color: var(--blue); background: transparent; border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--blue); }
+
+/* ---------- 7. Шапка і меню ---------- */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--navy);
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.site-nav { margin-left: auto; }
+
+.site-nav ul {
+  display: flex;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  padding: 0.4rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(var(--yellow), var(--yellow)) left bottom / 0 3px no-repeat;
+  transition: background-size 0.25s;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { background-size: 100% 3px; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.burger { display: none; }
+
+/* ---------- 8. Перший екран ---------- */
+.hero {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 3.5rem 0;
+}
+
+.hero-text { flex: 1 1 40%; }
+
+.hero-text p {
+  max-width: 30rem;
+  margin-bottom: 1.8rem;
+  font-size: 1.15rem;
+}
+
+.route-map {
+  flex: 1 1 60%;
+  min-width: 0;
+  width: 100%;
+}
+
+.map-lines path {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.station { cursor: pointer; outline: none; }
+.station:focus-visible { box-shadow: none; }
+
+.station circle {
+  fill: var(--navy);
+  stroke: #ffffff;
+  stroke-width: 6;
+  transition: fill 0.2s;
+}
+
+.station text {
+  fill: #ffffff;
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+.station:hover circle,
+.station:focus-visible circle,
+.station.active circle { fill: var(--yellow); }
+
+.station:hover text,
+.station:focus-visible text,
+.station.active text { fill: var(--yellow); }
+
+/* ---------- 9. Фільтри і поля форм ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.filters label { flex: 1 1 14rem; }
+
+label {
+  display: block;
+  font-weight: 500;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #8fa3bd;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.error {
+  display: block;
+  min-height: 1.3rem;
+  color: var(--error);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+input.invalid { border-color: var(--error) !important; }
+
+/* ---------- 10. Картки екскурсій (flexbox) ---------- */
+.tour-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 3rem) / 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+  animation: appear 0.4s both;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tour-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0.6rem 1.4rem rgb(10 47 102 / 0.16);
+}
+
+.tour-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.tour-body {
+  flex: 1;
+  padding: 1rem 1.2rem 0.4rem;
+}
+
+.tour-body h3 { margin-bottom: 0.5rem; }
+
+.tour-city {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.tour-title {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tour-body p:last-child { color: var(--muted); }
+
+/* нижня частина картки схожа на відривний корінець квитка */
+.tour-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 1.2rem;
+  padding: 0.9rem 0;
+  border-top: 2px dashed var(--line);
+}
+
+.tour-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.tour-price small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(0.8rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.empty {
+  padding: 2rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* ---------- 11. Пагінація ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.pagination button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--blue);
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) { border-color: var(--blue); }
+.pagination button:disabled { color: #8fa3bd; cursor: default; }
+
+.pagination button[aria-current="page"] {
+  color: #ffffff;
+  background: var(--blue);
+}
+
+/* ---------- 12. Таблиця ---------- */
+.table-scroll { overflow-x: auto; }
+
+.cities-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.cities-table caption {
+  padding-bottom: 0.6rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+.cities-table th,
+.cities-table td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.cities-table thead th {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.cities-table tbody tr:nth-child(even) { background: #f5f9fe; }
+.cities-table tbody tr:hover { background: #fff8d1; }
+
+.cities-table tfoot td {
+  font-weight: 700;
+  border-top: 3px solid var(--navy);
+}
+
+/* ---------- 13. Плаваюче фото і списки ---------- */
+.photo-left {
+  float: left;
+  width: 42%;
+  margin: 0.4rem 2.5rem 1.5rem 0;
+}
+
+.photo-left img { border-radius: var(--radius); }
+
+.photo-left figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.steps,
+.features,
+.trip-types {
+  overflow: hidden;              /* список не заходить під плаваюче фото */
+  margin: 0 0 1.6rem;
+  padding-left: 1.8rem;
+}
+
+.steps li::marker { color: var(--blue); font-weight: 700; }
+
+.features { list-style-type: square; }
+.features ul { padding-left: 1.4rem; list-style-type: circle; }
+.features ul ul { list-style-type: "– "; }
+
+.trip-types { list-style-type: upper-roman; }
+
+.note {
+  clear: both;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  background: #fff8d1;
+}
+
+/* ---------- 14. Форма заявки ---------- */
+.request-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.request-form legend {
+  padding: 0 0.5rem;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.request-form fieldset > label { flex: 1 1 15rem; }
+
+.request-form .options,
+.request-form .wide { flex: 1 1 100%; }
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+.options label { font-weight: 400; }
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* ---------- 15. Модальні вікна ---------- */
+.modal {
+  width: min(92vw, 34rem);
+  max-height: 90vh;
+  padding: 1.8rem;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: #ffffff;
+  overflow: auto;
+}
+
+.modal[open] { animation: appear 0.25s; }
+
+.modal::backdrop { background: rgb(10 30 66 / 0.65); }
+
+.modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover { background: var(--yellow); }
+
+.tour-modal { width: min(92vw, 46rem); padding: 0; }
+
+.tour-modal img {
+  width: 100%;
+  max-height: 45vh;
+  object-fit: cover;
+}
+
+.tour-modal-body { padding: 1.5rem 1.8rem 1.8rem; }
+
+.tour-modal dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1.4rem;
+}
+
+.tour-modal dt { color: var(--muted); font-size: 0.9rem; }
+.tour-modal dd { margin: 0; font-weight: 700; }
+
+.tabs {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.tab {
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  background: none;
+  font-family: var(--font-title);
+  cursor: pointer;
+}
+
+.tab.active { color: var(--navy); border-color: var(--yellow); }
+
+/* ---------- 16. Кошик ---------- */
+.cart-modal {
+  width: min(100vw, 30rem);
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+}
+
+.cart-modal[open] { animation: slide-in 0.3s; }
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: none; }
+}
+
+.cart-list { margin: 0; padding: 0; list-style: none; }
+
+.cart-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 2px dashed var(--line);
+}
+
+.cart-item img {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+.cart-item h3 { margin: 0; font-size: 0.95rem; }
+.cart-item p { margin: 0; color: var(--muted); }
+.cart-info { flex: 1 1 12rem; }
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.quantity button,
+.cart-remove {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--blue);
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantity output { min-width: 1.8rem; text-align: center; }
+
+.cart-item .cart-remove {
+  width: auto;
+  margin-left: auto;
+  padding: 0 0.7rem;
+  color: var(--error);
+}
+
+.cart-footer { display: grid; gap: 0.7rem; margin-top: 1.4rem; }
+.cart-footer p { margin: 0; font-size: 1.2rem; }
+
+/* ---------- 17. Сповіщення ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 20;
+  max-width: 90vw;
+  margin: 0;
+  padding: 0.8rem 1.3rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  background: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.toast.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ---------- 18. Підвал ---------- */
+.site-footer {
+  padding: 2.5rem 0 1rem;
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.site-footer a { color: #ffffff; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li { margin-bottom: 0.3rem; }
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-row > div { flex: 1 1 16rem; }
+
+.copyright { margin: 1.5rem 0 0; text-align: center; font-size: 0.9rem; }
+
+/* ---------- 19. Текстові сторінки (about, credits) ---------- */
+.article { max-width: 56rem; padding: 3rem 0 4rem; }
+.article h2 { margin-top: 2.5rem; }
+.article h3 { margin-top: 1.8rem; }
+.article li { margin-bottom: 0.35rem; }
